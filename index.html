@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header><b style="color: white;">FLAVOR</b> &nbsp;<b>HOUSE</b></header>
+    &nbsp;<br>
+    &nbsp;<br>
+    <center>
+        <div>
+            <button onclick="filter('all')">All</button>
+            <button class="buttons" onclick="filter('starters')">Starters</button>
+            <button class="buttons" onclick="filter('mains')">Main course</button>
+            <button class="buttons" onclick="filter('desserts')">Desserts</button>
+            <button class="buttons" onclick="filter('drinks')">Drinks</button><br>
+            <button onclick="openHistory()">View Saved Orders</button>
+    </center>
+    <br>
+    <div class="cart">
+        <h2 style="color: white;">CART</h2>
+        <div style="color: white;" id="currentOrder"></div>
+        <div class="total">Total: ₹<span id="total">0</span></div>
+        <button onclick="saveOrder()">Save Order</button>
+        <button onclick="newCustomer()">Delete</button>
+    </div>
+    <div class="search-box">
+        <center>
+            <input type="text" id="search" placeholder="Search food..." onkeyup="searchFood()">
+        </center>
+    </div><br>
+    <div class="container">
+        <div class="menu">
+            <div class="card item starters">
+                <img src="food11.jpeg">
+                <h3>French Fries</h3>
+                <p><b>₹120</b></p>
+                <button onclick="addItem('French Fries',120)">Add Cart</button>
+            </div>
+
+            <div class="card item starters">
+                <img src="food12.jpeg">
+                <h3>Garlic Bread</h3>
+                <p><b>₹150</b></p>
+                <button onclick="addItem('Garlic Bread',150)">Add Cart</button>
+            </div>
+
+            <div class="card item starters">
+                <img src="food13.jpeg">
+                <h3>Veg Spring Roll</h3>
+                <p><b>₹160</b></p>
+                <button onclick="addItem('Veg Spring Roll',160)">Add Cart</button>
+            </div>
+
+            <div class="card item starters">
+                <img src="food14.jpeg">
+                <h3>Chicken Nuggets</h3>
+                <p><b>₹190</b></p>
+                <button onclick="addItem('Chicken Nuggets',190)">Add Cart</button>
+            </div>
+
+            <div class="card item starters">
+                <img src="food15.jpeg">
+                <h3>Paneer Tikka</h3>
+                <p><b>₹220</b></p>
+                <button onclick="addItem('Paneer Tikka',220)">Add Cart</button>
+            </div>
+            <div class="card item mains">
+                <img src="food21.jpeg">
+                <h3>Chicken Biryani</h3>
+                <p><b>₹250</b></p>
+                <button onclick="addItem('Chicken Biryani',250)">Add Cart</button>
+            </div>
+
+            <div class="card item mains">
+                <img src="food22.jpeg">
+                <h3>Chicken Fried Rice</h3>
+                <p><b>₹250</b></p>
+                <button onclick="addItem('Chicken Fried Rice',250)">Add Cart</button>
+            </div>
+
+            <div class="card item mains">
+                <img src="food23.jpeg">
+                <h3>Veg Fried Rice</h3>
+                <p><b>₹180</b></p>
+                <button onclick="addItem('Veg Fried Rice',180)">Add Cart</button>
+            </div>
+
+            <div class="card item mains">
+                <img src="food24.jpeg">
+                <h3>Butter Chicken</h3>
+                <p><b>₹320</b></p>
+                <button onclick="addItem('Butter Chicken',320)">Add Cart</button>
+            </div>
+
+            <div class="card item mains">
+                <img src="food25.jpeg">
+                <h3>Paneer Butter Masala</h3>
+                <p><b>₹260</b></p>
+                <button onclick="addItem('Paneer Butter Masala',260)">Add Cart</button>
+            </div>
+            <div class="card item desserts">
+                <img src="food31.jpeg">
+                <h3>Ice Cream</h3>
+                <p><b>₹90</b></p>
+                <button onclick="addItem('Ice Cream',90)">Add Cart</button>
+            </div>
+
+            <div class="card item desserts">
+                <img src="food32.jpeg">
+                <h3>Ice Cream Cake</h3>
+                <p><b>₹150</b></p>
+                <button onclick="addItem('Ice Cream Cake',150)">Add Cart</button>
+            </div>
+
+            <div class="card item desserts">
+                <img src="food33.jpeg">
+                <h3>Chocolate Cake</h3>
+                <p><b>₹180</b></p>
+                <button onclick="addItem('Chocolate Cake',180)">Add Cart</button>
+            </div>
+
+            <div class="card item desserts">
+                <img src="food34.jpeg">
+                <h3>Brownie</h3>
+                <p><b>₹140</b></p>
+                <button onclick="addItem('Brownie',140)">Add Cart</button>
+            </div>
+
+            <div class="card item desserts">
+                <img src="food35.jpeg">
+                <h3>Gulab Jamun</h3>
+                <p><b>₹100</b></p>
+                <button onclick="addItem('Gulab Jamun',100)">Add Cart</button>
+            </div>
+            <div class="card item drinks">
+                <img src="food41.jpeg">
+                <h3>Coffee</h3>
+                <p><b>₹70</b></p>
+                <button onclick="addItem('Coffee',70)">Add Cart</button>
+            </div>
+
+            <div class="card item drinks">
+                <img src="food42.jpeg">
+                <h3>Cold Coffee</h3>
+                <p><b>₹120</b></p>
+                <button onclick="addItem('Cold Coffee',120)">Add Cart</button>
+            </div>
+
+            <div class="card item drinks">
+                <img src="food43.jpeg">
+                <h3>Mango Juice</h3>
+                <p><b>₹90</b></p>
+                <button onclick="addItem('Mango Juice',90)">Add Cart</button>
+            </div>
+
+            <div class="card item drinks">
+                <img src="food44.jpeg">
+                <h3>Lemon Juice</h3>
+                <p><b>₹60</b></p>
+                <button onclick="addItem('Lemon Juice',60)">Add Cart</button>
+            </div>
+
+            <div class="card item drinks">
+                <img src="food45.jpeg">
+                <h3>Milkshake</h3>
+                <p><b>₹140</b></p>
+                <button onclick="addItem('Milkshake',140)">Add Cart</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
